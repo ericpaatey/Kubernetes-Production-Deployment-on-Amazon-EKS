@@ -1,0 +1,24 @@
+replicaCount: 2
+
+image:
+  repository: your-ecr-repo/eks-production-app
+  tag: latest
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  host: app.example.com
+
+config:
+  environment: production
+
+secret:
+  apiKey: demo-secret
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
